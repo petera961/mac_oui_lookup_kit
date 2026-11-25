@@ -44,3 +44,10 @@ not contain at least six hex digits. There is no way to distinguish
 the return value alone. That is intentional: callers who care about
 malformed input should call `normalize_mac` first, which raises
 `ValueError` for anything that is not exactly twelve hex digits.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
